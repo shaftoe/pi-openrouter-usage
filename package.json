@@ -1,0 +1,93 @@
+{
+  "name": "@alexanderfortin/pi-openrouter-usage",
+  "version": "0.1.0",
+  "description": "Pi extension for monitoring OpenRouter credit balance and usage",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "openrouter",
+    "usage-monitoring",
+    "api-balance"
+  ],
+  "homepage": "https://github.com/shaftoe/pi-openrouter-usage#readme",
+  "bugs": {
+    "url": "https://github.com/shaftoe/pi-openrouter-usage/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaftoe/pi-openrouter-usage.git"
+  },
+  "license": "MIT",
+  "author": "Alexander Fortin",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "directories": {
+    "test": "tests"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "pnpm run typecheck && pnpm run build:tsc",
+    "build:tsc": "tsc",
+    "typecheck": "tsc --noEmit --project tsconfig.test.json",
+    "lint": "biome check src/ tests/",
+    "lint:fix": "biome check --write src/ tests/",
+    "format": "biome format --write src/",
+    "check": "pnpm run typecheck && pnpm run lint",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage --coverage.reporter=lcov",
+    "release": "semantic-release",
+    "release:dry-run": "semantic-release --dry-run"
+  },
+  "dependencies": {
+    "@alexanderfortin/pi-usage-lib": "^0.3.7",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "@alexanderfortin/semantic-release-keep-a-changelog": "^0.6.4",
+    "@biomejs/biome": "^2.6.9",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/github": "^12.0.11",
+    "@semantic-release/npm": "^13.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "semantic-release": "^26.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@earendil-works/pi-tui": "^1.7.0",
+    "@sinclair/typebox": "^0.34.52"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "protobufjs"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  }
+}
