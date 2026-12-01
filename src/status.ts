@@ -16,8 +16,5 @@ export function formatMoney(amount: number): string {
 /** Render OpenRouter credit data into a themed footer string */
 export function renderOpenRouterStatus(data: OpenRouterCreditsData, theme: Theme): string {
   const colored = colorForCredit(data.remainingCredits, theme)
-  const displayRemaining = formatMoney(data.remainingCredits)
-  const displayTotal = formatMoney(data.totalCredits)
-
-  return theme.fg("muted", "OpenRouter:") + colored(`${displayRemaining} / ${displayTotal}`)
+  return theme.fg("muted", "OpenRouter:") + colored(formatMoney(data.remainingCredits))
 }

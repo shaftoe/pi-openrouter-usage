@@ -65,14 +65,14 @@ describe("renderOpenRouterStatus", () => {
   const lowCredit = critical // at/below the critical threshold → error
   const midBucketReachable = warning > critical
 
-  it("should render remaining and total credits", () => {
+  it("should render only the remaining credit", () => {
     const data: OpenRouterCreditsData = {
       totalCredits: 25.0,
       totalUsage: 9.5,
       remainingCredits: 15.5,
     }
     const result = renderOpenRouterStatus(data, mockTheme as any)
-    expect(result).toBe(`muted:OpenRouter:${colorFor(15.5)}:$15.50 / $25.00`)
+    expect(result).toBe(`muted:OpenRouter:${colorFor(15.5)}:$15.50`)
   })
 
   it("should handle zero remaining credits", () => {
@@ -82,7 +82,7 @@ describe("renderOpenRouterStatus", () => {
       remainingCredits: 0,
     }
     const result = renderOpenRouterStatus(data, mockTheme as any)
-    expect(result).toBe(`muted:OpenRouter:${colorFor(0)}:$0.00 / $10.00`)
+    expect(result).toBe(`muted:OpenRouter:${colorFor(0)}:$0.00`)
   })
 
   it("should handle negative remaining credits", () => {
@@ -92,7 +92,7 @@ describe("renderOpenRouterStatus", () => {
       remainingCredits: -1.25,
     }
     const result = renderOpenRouterStatus(data, mockTheme as any)
-    expect(result).toBe(`muted:OpenRouter:${colorFor(-1.25)}:-$1.25 / $5.00`)
+    expect(result).toBe(`muted:OpenRouter:${colorFor(-1.25)}:-$1.25`)
   })
 
   it("should use theme colors for formatting", () => {
@@ -115,9 +115,7 @@ describe("renderOpenRouterStatus", () => {
       remainingCredits: highCredit,
     }
     const result = renderOpenRouterStatus(data, mockTheme as any)
-    expect(result).toBe(
-      `muted:OpenRouter:accent:${formatMoney(highCredit)} / ${formatMoney(highCredit * 2)}`,
-    )
+    expect(result).toBe(`muted:OpenRouter:accent:${formatMoney(highCredit)}`)
   })
 
   ;(midBucketReachable ? it : it.skip)(
@@ -129,9 +127,7 @@ describe("renderOpenRouterStatus", () => {
         remainingCredits: midCredit,
       }
       const result = renderOpenRouterStatus(data, mockTheme as any)
-      expect(result).toBe(
-        `muted:OpenRouter:warning:${formatMoney(midCredit)} / ${formatMoney(midCredit * 2)}`,
-      )
+      expect(result).toBe(`muted:OpenRouter:warning:${formatMoney(midCredit)}`)
     },
   )
 
@@ -142,8 +138,6 @@ describe("renderOpenRouterStatus", () => {
       remainingCredits: lowCredit,
     }
     const result = renderOpenRouterStatus(data, mockTheme as any)
-    expect(result).toBe(
-      `muted:OpenRouter:error:${formatMoney(lowCredit)} / ${formatMoney(lowCredit * 2)}`,
-    )
+    expect(result).toBe(`muted:OpenRouter:error:${formatMoney(lowCredit)}`)
   })
 })

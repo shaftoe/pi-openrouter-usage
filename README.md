@@ -8,7 +8,7 @@ Built with [`@alexanderfortin/pi-usage-lib`](https://www.npmjs.com/package/@alex
 
 ## Features
 
-- Shows remaining credits (`$X.XX / $Y.YY`) next to `OpenRouter:` in the footer
+- Shows remaining credits (`$X.XX`) next to `OpenRouter:` in the footer
 - Color-coded by remaining balance (accent → warning → error, configurable thresholds)
 - Caches API responses with a 30s cooldown to avoid rate-limit churn
 - Sandbox-aware auth (real key, proxy-managed sentinel, or missing key)
@@ -16,7 +16,7 @@ Built with [`@alexanderfortin/pi-usage-lib`](https://www.npmjs.com/package/@alex
 ## Installation
 
 ```bash
-pi install @alexanderfortin/pi-openrouter-usage
+pi install npm:@alexanderfortin/pi-openrouter-usage
 ```
 
 ## Configuration
