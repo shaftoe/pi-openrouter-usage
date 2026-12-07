@@ -1,6 +1,6 @@
 {
   "name": "@alexanderfortin/pi-openrouter-usage",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Pi extension for monitoring OpenRouter credit balance and usage",
   "keywords": [
     "pi-package",
